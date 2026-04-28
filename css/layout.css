@@ -213,7 +213,7 @@
   display: inline-block;
 }
 .footer__email:hover {
-  color: var(--thoughtmic);
+  color: var(--accent);
 }
 .footer__sub {
   margin-top: 8px;

@@ -27,13 +27,14 @@
 
 :root {
   /* Color */
-  --bg:            #f3ede2;
-  --text:          #111111;
-  --text-muted:    #4a4a4a;
-  --text-subtle:   #7a7a7a;
-  --rule:          rgba(17, 17, 17, 0.10);
-  --card-bg:       #fbf7ee;
-  --card-border:   rgba(17, 17, 17, 0.10);
+  --bg:            #ecedef;
+  --text:          #0d0d0d;
+  --text-muted:    #3a3a3a;
+  --text-subtle:   #6a6a6a;
+  --rule:          rgba(13, 13, 13, 0.12);
+  --card-bg:       #ffffff;
+  --card-border:   rgba(13, 13, 13, 0.08);
+  --accent:        #1c3a55;
   --thoughtmic:    #457261;
 
   /* Type families */
