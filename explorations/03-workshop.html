@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S3V Labs — Building thoughtful software.</title>
+  <meta name="description" content="S3V Labs is a small Texas-based company making careful, durable software for everyday life. Makers of ThoughtMic.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================
+       TOKENS
+    ===================================================== */
+    :root {
+      /* Palette: off-white paper, dark ink, muted amber accent */
+      --bg:          #f9f7f4;      /* warm off-white, lighter than any rejected shade */
+      --bg-inset:    #f1ede8;      /* subtle inset panel (NOT #f3ede2 or #f6f3ec) */
+      --ink:         #1a1714;      /* near-black ink */
+      --ink-2:       #4a4540;      /* secondary text */
+      --ink-3:       #7a7470;      /* muted / meta */
+      --rule:        #d4cfc9;      /* hairline border */
+      --rule-dark:   #b0aaa4;      /* stronger divider */
+      --accent:      #c05c1e;      /* amber-rust, no green anywhere */
+      --accent-dim:  #e8d4c4;      /* accent tinted bg */
+      --mono-bg:     #1a1714;      /* dark terminal strip */
+      --mono-fg:     #e8e0d8;      /* terminal text */
+
+      /* Type */
+      --font-sans:   'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono:   'JetBrains Mono', 'Courier New', monospace;
+
+      /* Spacing */
+      --nav-h:       52px;
+      --max-w:       760px;
+      --col-pad:     24px;
+    }
+
+    /* =====================================================
+       RESET + BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 28px);
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    ul { list-style: none; }
+
+    /* =====================================================
+       LAYOUT HELPERS
+    ===================================================== */
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--col-pad);
+    }
+
+    /* =====================================================
+       NAVIGATION
+    ===================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--col-pad);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav__wordmark {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .nav__wordmark::before { content: '['; color: var(--accent); }
+    .nav__wordmark::after  { content: ']'; color: var(--accent); }
+
+    .nav__links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav__links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--ink-2);
+      letter-spacing: 0.04em;
+      text-transform: lowercase;
+      transition: color 0.15s;
+    }
+
+    .nav__links a:hover { color: var(--accent); }
+
+    /* =====================================================
+       SKIP LINK
+    ===================================================== */
+    .skip {
+      position: absolute;
+      top: -999px;
+      left: 8px;
+      padding: 6px 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      border-radius: 2px;
+      z-index: 999;
+    }
+    .skip:focus { top: 8px; }
+
+    /* =====================================================
+       SECTION UTILITY
+    ===================================================== */
+    .section {
+      padding: 64px 0;
+    }
+
+    /* hairline rule between sections */
+    .section + .section {
+      border-top: 1px solid var(--rule);
+    }
+
+    /* =====================================================
+       EYEBROW / LABEL
+    ===================================================== */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+      display: block;
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    .hero {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* terminal prompt accent line above headline */
+    .hero__prompt {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero__prompt::before {
+      content: '>';
+      font-weight: 500;
+    }
+
+    .hero__cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+
+    h1.hero__title {
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .hero__sub {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink-2);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero__meta-block {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-3);
+      border: 1px dashed var(--rule-dark);
+      display: inline-block;
+      padding: 8px 14px;
+      line-height: 1.7;
+    }
+
+    .hero__meta-block .meta-key {
+      color: var(--accent);
+    }
+
+    /* =====================================================
+       MISSION / ABOUT
+    ===================================================== */
+    .mission__body {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--ink-2);
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    /* Principles as terminal list */
+    .principles {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .principles__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .principles__item:last-child {
+      border-bottom: none;
+    }
+
+    .principles__index {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--mono-fg);
+      background: var(--mono-bg);
+      padding: 12px 14px;
+      min-width: 44px;
+      line-height: 1.4;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .principles__prompt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: var(--mono-bg);
+      padding: 12px 0 12px 0;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .principles__text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      background: var(--bg-inset);
+      padding: 12px 16px;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    /* =====================================================
+       PRODUCTS
+    ===================================================== */
+    .product-card {
+      display: block;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      text-decoration: none;
+      color: var(--ink);
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      margin-bottom: 12px;
+    }
+
+    .product-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .product-card__header {
+      background: var(--mono-bg);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .product-card__dots {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-3);
+      letter-spacing: 3px;
+    }
+
+    .product-card__filename {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--mono-fg);
+      opacity: 0.7;
+    }
+
+    .product-card__body {
+      padding: 20px 20px 16px;
+      background: var(--bg);
+    }
+
+    .product-card__name {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .product-card__sub {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      margin-bottom: 14px;
+    }
+
+    .product-card__link {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .products__more {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      margin-top: 20px;
+      padding-left: 2px;
+    }
+
+    .products__more::before {
+      content: '# ';
+      color: var(--rule-dark);
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    .footer {
+      border-top: 1px solid var(--rule-dark);
+      padding: 40px 0 36px;
+      background: var(--bg);
+    }
+
+    .footer__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--col-pad);
+    }
+
+    /* ASCII-ish divider inside footer */
+    .footer__divider {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--rule-dark);
+      letter-spacing: 0.15em;
+      margin-bottom: 28px;
+      user-select: none;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 48px;
+      align-items: start;
+    }
+
+    .footer__meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      line-height: 2;
+    }
+
+    .footer__meta .meta-label {
+      color: var(--ink-3);
+      display: inline-block;
+      min-width: 48px;
+    }
+
+    .footer__meta .meta-val {
+      color: var(--ink-2);
+    }
+
+    .footer__contact {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      line-height: 2;
+    }
+
+    .footer__contact a {
+      color: var(--accent);
+      transition: opacity 0.15s;
+    }
+    .footer__contact a:hover { opacity: 0.75; }
+
+    .footer__contact .contact-note {
+      color: var(--ink-3);
+      display: block;
+      margin-top: 2px;
+      font-size: 0.67rem;
+    }
+
+    /* =====================================================
+       RESPONSIVE — 375px
+    ===================================================== */
+    @media (max-width: 600px) {
+      :root {
+        --col-pad: 18px;
+      }
+
+      .hero {
+        padding: 48px 0 48px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      h1.hero__title {
+        font-size: 1.85rem;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .nav__links {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- =====================================================
+       NAV
+  ===================================================== -->
+  <header role="banner">
+    <nav class="nav" aria-label="Primary">
+      <div class="nav__inner">
+        <a href="/" class="nav__wordmark" aria-label="S3V Labs home">S3V Labs</a>
+        <ul class="nav__links" role="list">
+          <li><a href="#products">products</a></li>
+          <li><a href="#about">about</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================
+       MAIN
+  ===================================================== -->
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+
+        <div class="hero__prompt" aria-hidden="true">
+          s3vlabs.com<span class="hero__cursor"></span>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">Building thoughtful software.</h1>
+
+        <p class="hero__sub">
+          S3V Labs is a small Texas-based company making careful, durable software for everyday life.
+        </p>
+
+        <div class="hero__meta-block" role="note">
+          <span class="meta-key">status</span> : currently shipping ThoughtMic
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT / MISSION -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="wrap">
+
+        <p class="eyebrow" id="about-heading">What we mean by thoughtful</p>
+
+        <p class="mission__body">
+          Software that respects the time, attention, and relationships of the people who use it.
+          We choose patient over flashy, durable over disposable, and local over remote whenever it serves the user.
+        </p>
+
+        <ul class="principles" role="list" aria-label="Our principles">
+          <li class="principles__item">
+            <span class="principles__index" aria-hidden="true">01</span>
+            <span class="principles__prompt" aria-hidden="true">&nbsp;>&nbsp;</span>
+            <span class="principles__text">Local-first when we can.</span>
+          </li>
+          <li class="principles__item">
+            <span class="principles__index" aria-hidden="true">02</span>
+            <span class="principles__prompt" aria-hidden="true">&nbsp;>&nbsp;</span>
+            <span class="principles__text">No ads, no trackers.</span>
+          </li>
+          <li class="principles__item">
+            <span class="principles__index" aria-hidden="true">03</span>
+            <span class="principles__prompt" aria-hidden="true">&nbsp;>&nbsp;</span>
+            <span class="principles__text">Plain pricing, no dark patterns.</span>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section" aria-labelledby="products-heading">
+      <div class="wrap">
+
+        <p class="eyebrow" id="products-heading">Products</p>
+
+        <a class="product-card"
+           href="https://thoughtmic.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="ThoughtMic — The local voice layer for your Markdown vault. Opens thoughtmic.com">
+          <div class="product-card__header" aria-hidden="true">
+            <span class="product-card__dots">&#183; &#183; &#183;</span>
+            <span class="product-card__filename">thoughtmic.app</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__name">ThoughtMic</div>
+            <div class="product-card__sub">The local voice layer for your Markdown vault.</div>
+            <div class="product-card__link">thoughtmic.com &#8594;</div>
+          </div>
+        </a>
+
+        <p class="products__more">More on the way.</p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ===================================================== -->
+  <footer class="footer" id="contact" aria-label="Site footer">
+    <div class="footer__inner">
+
+      <div class="footer__divider" aria-hidden="true">
+        - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+      </div>
+
+      <div class="footer__grid">
+
+        <address class="footer__meta" style="font-style:normal;">
+          <div>
+            <span class="meta-label">name</span>
+            <span class="meta-val">: S3V Labs LLC</span>
+          </div>
+          <div>
+            <span class="meta-label">loc&nbsp;&nbsp;</span>
+            <span class="meta-val">: Texas, USA</span>
+          </div>
+          <div>
+            <span class="meta-label">est.&nbsp;</span>
+            <span class="meta-val">: Founded 2026</span>
+          </div>
+        </address>
+
+        <div class="footer__contact">
+          <div>
+            <span class="meta-label" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-3);display:inline-block;min-width:48px;">mail&nbsp;</span>
+            <span>: <a href="mailto:hello@s3vlabs.com">hello@s3vlabs.com</a></span>
+          </div>
+          <span class="contact-note">For partnerships, press, and product inquiries.</span>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

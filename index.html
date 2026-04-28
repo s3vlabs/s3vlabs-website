@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>S3V Labs — Building thoughtful software.</title>
   <meta name="description" content="S3V Labs is a small Texas-based company making careful, durable software for everyday life. Makers of ThoughtMic.">
-  <meta name="theme-color" content="#ecedef">
+  <meta name="theme-color" content="#0d0d0f">
   <link rel="canonical" href="https://s3vlabs.com/">
 
   <meta property="og:title" content="S3V Labs — Building thoughtful software.">
@@ -22,78 +22,473 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-Variable.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/IBMPlexSerif-Regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/IBMPlexSerif-SemiBold.woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/layout.css">
-  <link rel="stylesheet" href="/css/components.css">
+  <style>
+    :root {
+      --black:      #0d0d0f;
+      --surface:    #131316;
+      --card:       #1a1a1f;
+      --border:     #252529;
+      --muted:      #52525b;
+      --subtle:     #71717a;
+      --body:       #a1a1aa;
+      --soft:       #d4d4d8;
+      --white:      #f4f4f5;
+      --accent:     #6366f1;
+      --accent-dim: rgba(99, 102, 241, 0.12);
+
+      --serif:      "Instrument Serif", Georgia, serif;
+      --sans:       "Inter Tight", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --nav-h:      60px;
+      --max-w:      1080px;
+      --side:       clamp(24px, 5vw, 80px);
+      --section-y:  96px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 24px);
+      background: var(--black);
+      color: var(--body);
+      font-family: var(--sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body { min-height: 100vh; background: var(--black); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--white);
+      color: var(--black);
+      padding: 8px 12px;
+      font-family: var(--sans);
+      font-size: 13px;
+      z-index: 200;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    ::selection { background: var(--accent); color: var(--white); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--side);
+      padding-right: var(--side);
+    }
+
+    /* ================= NAV ================= */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: var(--black);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--side);
+      padding-right: var(--side);
+    }
+    .nav__wordmark {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .nav__wordmark .accent-char { color: var(--accent); }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav__links a {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--subtle);
+      transition: color 0.15s ease;
+    }
+    .nav__links a:hover { color: var(--white); }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding-top: clamp(72px, 12vw, 140px);
+      padding-bottom: clamp(72px, 10vw, 120px);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before {
+      right: -160px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(99, 102, 241, 0.10);
+    }
+    .hero::after {
+      right: -100px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(99, 102, 241, 0.07);
+    }
+    .hero__inner { position: relative; z-index: 1; }
+    .hero__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero__meta::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .hero__headline {
+      font-family: var(--serif);
+      font-size: clamp(44px, 7.5vw, 88px);
+      line-height: 1.04;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+    .hero__headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero__sub {
+      font-family: var(--sans);
+      font-size: clamp(16px, 2vw, 18px);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--body);
+      max-width: 480px;
+    }
+
+    /* ================= MISSION ================= */
+    .mission {
+      padding-top: var(--section-y);
+      padding-bottom: var(--section-y);
+      border-bottom: 1px solid var(--border);
+    }
+    .mission__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 80px;
+      align-items: start;
+    }
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .mission__statement {
+      font-family: var(--serif);
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.45;
+      font-weight: 400;
+      color: var(--soft);
+      letter-spacing: -0.01em;
+    }
+    .principles {
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+    }
+    .principle {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 0 16px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .principle:first-child { border-top: 1px solid var(--border); }
+    .principle__num {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      padding-top: 3px;
+    }
+    .principle__text {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--soft);
+    }
+
+    /* ================= PRODUCTS ================= */
+    .products {
+      padding-top: var(--section-y);
+      padding-bottom: var(--section-y);
+      border-bottom: 1px solid var(--border);
+    }
+    .products__header { margin-bottom: 48px; }
+    .products__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .product-card {
+      background: var(--card);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease;
+    }
+    .product-card:hover { background: var(--surface); }
+    .product-card__name {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .product-card__desc {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--body);
+      margin-bottom: 28px;
+      flex: 1;
+    }
+    .product-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      transition: gap 0.15s ease, color 0.15s ease;
+    }
+    .product-card__link:hover { gap: 10px; color: var(--white); }
+    .product-card__link::after { content: '→'; font-size: 14px; }
+
+    .more-card {
+      background: var(--black);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+    }
+    .more-card__text {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ================= FOOTER ================= */
+    footer { padding-top: 48px; padding-bottom: 48px; }
+    .footer__inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .footer__left, .footer__right {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .footer__right { align-items: flex-end; }
+    .footer__name {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--soft);
+      letter-spacing: 0.02em;
+    }
+    .footer__meta, .footer__note {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .footer__email {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      transition: color 0.15s ease;
+    }
+    .footer__email:hover { color: var(--white); }
+
+    /* ================= MOTION GUARDS ================= */
+    @media (prefers-reduced-motion: reduce) {
+      .product-card,
+      .product-card__link,
+      .nav__links a,
+      .footer__email { transition: none; }
+      .product-card__link:hover { gap: 6px; }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 680px) {
+      :root {
+        --side: 20px;
+        --section-y: 64px;
+        --nav-h: 56px;
+      }
+      .nav__links { gap: 20px; }
+      .nav__links a { font-size: 12px; }
+      .hero::before, .hero::after { display: none; }
+      .mission__grid { grid-template-columns: 1fr; gap: 48px; }
+      .products__grid { grid-template-columns: 1fr; }
+      .footer__inner { flex-direction: column; gap: 24px; }
+      .footer__right { align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .hero__headline { font-size: clamp(38px, 10vw, 52px); }
+    }
+  </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="nav" role="banner">
-    <div class="container nav__row">
-      <a href="/" class="nav__wordmark" aria-label="S3V Labs home">S3V Labs</a>
-      <nav aria-label="Primary">
-        <ul class="nav__links">
-          <li><a class="nav__link" href="#products">Products</a></li>
-          <li><a class="nav__link" href="#about">About</a></li>
-          <li><a class="nav__link" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+  <nav class="nav" aria-label="Site navigation">
+    <div class="nav__inner">
+      <a class="nav__wordmark" href="/" aria-label="S3V Labs home">S<span class="accent-char">3</span>V Labs</a>
+      <ul class="nav__links" role="list">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
-  </header>
+  </nav>
 
   <main id="main">
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 id="hero-title" class="hero__title">Building thoughtful<br>software.</h1>
-        <p class="hero__sub">S3V Labs is a small Texas-based company making careful, durable software for everyday life.</p>
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="container hero__inner">
         <p class="hero__meta">Currently shipping ThoughtMic</p>
+        <h1 id="hero-headline" class="hero__headline">Building thoughtful <em>software.</em></h1>
+        <p class="hero__sub">S3V Labs is a small Texas-based company making careful, durable software for everyday life.</p>
       </div>
     </section>
 
-    <section id="about" class="section mission" aria-labelledby="about-eyebrow">
+    <section class="mission" id="about" aria-labelledby="mission-eyebrow">
       <div class="container">
-        <p id="about-eyebrow" class="eyebrow">What we mean by thoughtful</p>
-        <p class="mission__body">Software that respects the time, attention, and relationships of the people who use it. We choose patient over flashy, durable over disposable, and local over remote whenever it serves the user.</p>
-        <ul class="mission__principles">
-          <li>Local-first when we can.</li>
-          <li>No ads, no trackers.</li>
-          <li>Plain pricing, no dark patterns.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="products" class="section products" aria-labelledby="products-eyebrow">
-      <div class="container">
-        <p id="products-eyebrow" class="eyebrow">Products</p>
-        <a class="product-card product-card--thoughtmic" href="https://thoughtmic.com" target="_blank" rel="noopener noreferrer">
-          <div class="product-card__body">
-            <div class="product-card__title">ThoughtMic</div>
-            <div class="product-card__sub">The local voice layer for your Markdown vault.</div>
+        <div class="mission__grid">
+          <div>
+            <p id="mission-eyebrow" class="eyebrow">What we mean by thoughtful</p>
+            <p class="mission__statement">Software that respects the time, attention, and relationships of the people who use it. We choose patient over flashy, durable over disposable, and local over remote whenever it serves the user.</p>
           </div>
-          <span class="product-card__link" aria-hidden="true">thoughtmic.com →</span>
-        </a>
-        <p class="products__more">More on the way.</p>
+          <div class="principles" role="list">
+            <div class="principle" role="listitem">
+              <span class="principle__num">01</span>
+              <span class="principle__text">Local-first when we can.</span>
+            </div>
+            <div class="principle" role="listitem">
+              <span class="principle__num">02</span>
+              <span class="principle__text">No ads, no trackers.</span>
+            </div>
+            <div class="principle" role="listitem">
+              <span class="principle__num">03</span>
+              <span class="principle__text">Plain pricing, no dark patterns.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products" aria-labelledby="products-eyebrow">
+      <div class="container">
+        <div class="products__header">
+          <p id="products-eyebrow" class="eyebrow">Products</p>
+        </div>
+        <div class="products__grid">
+          <article class="product-card">
+            <h2 class="product-card__name">ThoughtMic</h2>
+            <p class="product-card__desc">The local voice layer for your Markdown vault.</p>
+            <a class="product-card__link" href="https://thoughtmic.com" target="_blank" rel="noopener noreferrer" aria-label="Visit ThoughtMic website">thoughtmic.com</a>
+          </article>
+          <div class="more-card" aria-label="More products coming">
+            <p class="more-card__text">More on the way.</p>
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer id="contact" class="footer" role="contentinfo">
-    <div class="container footer__row">
-      <div class="footer__col">
-        <div class="footer__heading">S3V Labs LLC</div>
-        <div class="footer__sub">Texas, USA · Founded 2026</div>
-      </div>
-      <div class="footer__col footer__col--right">
-        <a href="mailto:hello@s3vlabs.com" class="footer__email">hello@s3vlabs.com</a>
-        <div class="footer__sub">For partnerships, press, and product inquiries.</div>
+  <footer id="contact" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__left">
+          <span class="footer__name">S3V Labs LLC</span>
+          <span class="footer__meta">Texas, USA &middot; Founded 2026</span>
+        </div>
+        <div class="footer__right">
+          <a class="footer__email" href="mailto:hello@s3vlabs.com" aria-label="Email S3V Labs">hello@s3vlabs.com</a>
+          <span class="footer__note">For partnerships, press, and product inquiries.</span>
+        </div>
       </div>
     </div>
   </footer>
