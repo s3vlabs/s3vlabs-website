@@ -5,11 +5,11 @@
 .eyebrow {
   font-family: var(--font-sans);
   font-size: var(--fs-eyebrow);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tr-eyebrow);
   text-transform: uppercase;
-  color: var(--text-subtle);
-  margin-bottom: 24px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
 }
 
 /* ======= PRODUCT CARD ======= */
@@ -19,16 +19,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 32px;
+  padding: 36px 36px 36px 40px;
   border: 1px solid var(--card-border);
   border-radius: var(--radius-card);
   background: var(--card-bg);
   max-width: var(--card-max);
-  transition: border-color 160ms ease, transform 160ms ease;
+  box-shadow: 0 1px 0 rgba(17, 17, 17, 0.04);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 .product-card:hover {
-  border-color: rgba(0, 0, 0, 0.18);
-  transform: translateY(-1px);
+  border-color: rgba(17, 17, 17, 0.22);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -12px rgba(17, 17, 17, 0.18);
 }
 
 .product-card__title {
@@ -60,6 +62,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-card { transition: border-color 160ms ease; transform: none; }
+  .product-card { transition: border-color 160ms ease, box-shadow 160ms ease; transform: none; }
   .product-card:hover { transform: none; }
 }
