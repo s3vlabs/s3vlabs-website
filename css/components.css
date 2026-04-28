@@ -58,3 +58,8 @@
     padding: 24px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card { transition: border-color 160ms ease; transform: none; }
+  .product-card:hover { transform: none; }
+}

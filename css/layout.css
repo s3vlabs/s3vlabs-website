@@ -104,7 +104,7 @@
 
 @media (max-width: 720px) {
   .hero {
-    padding-top: 72px;
+    padding-top: var(--section-y);
   }
   .hero__title {
     font-size: var(--fs-hero-mobile);
@@ -139,8 +139,8 @@
 
 .footer {
   border-top: 1px solid var(--rule);
-  padding-top: 48px;
-  padding-bottom: 48px;
+  padding-top: var(--section-y-mobile);
+  padding-bottom: var(--section-y-mobile);
 }
 .footer__row {
   display: flex;
