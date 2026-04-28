@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://s3vlabs.com/sitemap.xml
