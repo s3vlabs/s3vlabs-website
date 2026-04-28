@@ -1,0 +1,164 @@
+/* S3V Labs — page layout */
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--gutter-x);
+  padding-right: var(--gutter-x);
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding-left: var(--gutter-x-mobile);
+    padding-right: var(--gutter-x-mobile);
+  }
+}
+
+/* ======= NAV ======= */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+}
+
+.nav__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+.nav__wordmark {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.nav__links {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__link {
+  font-size: var(--fs-nav);
+  color: var(--text-muted);
+  transition: color 120ms ease;
+}
+.nav__link:hover { color: var(--text); }
+
+@media (max-width: 480px) {
+  .nav__links { gap: 16px; }
+  .nav__link { font-size: 13px; }
+}
+
+/* ======= SECTIONS ======= */
+
+.section {
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+}
+.section + .section {
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-top: var(--section-y-mobile);
+    padding-bottom: var(--section-y-mobile);
+  }
+}
+
+/* ======= HERO ======= */
+
+.hero {
+  padding-top: 120px;
+  padding-bottom: var(--section-y);
+}
+.hero__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--tr-hero);
+  color: var(--text);
+  max-width: var(--prose-max);
+}
+.hero__sub {
+  margin-top: 24px;
+  max-width: var(--sub-max);
+  color: var(--text-muted);
+  line-height: var(--lh-body);
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 72px;
+  }
+  .hero__title {
+    font-size: var(--fs-hero-mobile);
+  }
+}
+
+/* ======= MISSION ======= */
+
+.mission__body {
+  font-family: var(--font-serif);
+  font-size: var(--fs-mission);
+  line-height: var(--lh-mission);
+  color: var(--text);
+  max-width: var(--prose-max);
+}
+
+@media (max-width: 720px) {
+  .mission__body {
+    font-size: var(--fs-mission-mobile);
+  }
+}
+
+/* ======= PRODUCTS ======= */
+
+.products__more {
+  margin-top: 24px;
+  font-size: var(--fs-body);
+  color: var(--text-subtle);
+}
+
+/* ======= FOOTER ======= */
+
+.footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+.footer__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: var(--fs-footer);
+  color: var(--text-subtle);
+}
+.footer__row a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .footer__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
