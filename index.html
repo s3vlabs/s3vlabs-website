@@ -46,7 +46,7 @@
       --nav-h:      60px;
       --max-w:      1080px;
       --side:       clamp(24px, 5vw, 80px);
-      --section-y:  96px;
+      --section-y:  56px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -147,8 +147,8 @@
 
     /* ================= HERO ================= */
     .hero {
-      padding-top: clamp(72px, 12vw, 140px);
-      padding-bottom: clamp(72px, 10vw, 120px);
+      padding-top: clamp(64px, 9vw, 112px);
+      padding-bottom: clamp(56px, 7vw, 80px);
       border-bottom: 1px solid var(--border);
       position: relative;
       overflow: hidden;
@@ -247,6 +247,18 @@
       color: var(--soft);
       letter-spacing: -0.01em;
     }
+    .mission__statement::first-letter {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      float: left;
+      font-size: 5.6em;
+      line-height: 0.82;
+      padding-top: 0.08em;
+      padding-right: 0.12em;
+      padding-bottom: 0.04em;
+    }
     .principles {
       padding-top: 4px;
       display: flex;
@@ -283,7 +295,7 @@
       padding-bottom: var(--section-y);
       border-bottom: 1px solid var(--border);
     }
-    .products__header { margin-bottom: 48px; }
+    .products__header { margin-bottom: 32px; }
     .products__grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -345,7 +357,7 @@
     }
 
     /* ================= FOOTER ================= */
-    footer { padding-top: 48px; padding-bottom: 48px; }
+    footer { padding-top: 36px; padding-bottom: 36px; }
     .footer__inner {
       display: flex;
       align-items: flex-start;
@@ -393,13 +405,14 @@
     @media (max-width: 680px) {
       :root {
         --side: 20px;
-        --section-y: 64px;
+        --section-y: 40px;
         --nav-h: 56px;
       }
       .nav__links { gap: 20px; }
       .nav__links a { font-size: 12px; }
       .hero::before, .hero::after { display: none; }
-      .mission__grid { grid-template-columns: 1fr; gap: 48px; }
+      .mission__grid { grid-template-columns: 1fr; gap: 36px; }
+      .mission__statement::first-letter { font-size: 4.8em; }
       .products__grid { grid-template-columns: 1fr; }
       .footer__inner { flex-direction: column; gap: 24px; }
       .footer__right { align-items: flex-start; }
