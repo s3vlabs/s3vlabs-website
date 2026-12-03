@@ -391,6 +391,15 @@
       transition: color 0.15s ease;
     }
     .footer__email:hover { color: var(--white); }
+    .footer__legal {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .footer__legal a { color: var(--soft); text-decoration: underline; text-underline-offset: 2px; }
+    .footer__legal a:hover { color: var(--white); }
 
     /* ================= MOTION GUARDS ================= */
     @media (prefers-reduced-motion: reduce) {
@@ -497,6 +506,12 @@
         <div class="footer__left">
           <span class="footer__name">S3V Labs LLC</span>
           <span class="footer__meta">Texas, USA &middot; Founded 2026</span>
+          <nav class="footer__legal" aria-label="ThoughtMic legal">
+            ThoughtMic:
+            <a href="https://thoughtmic.com/terms">Terms</a> &middot;
+            <a href="https://thoughtmic.com/privacy">Privacy</a> &middot;
+            <a href="https://thoughtmic.com/refund">Refund policy</a>
+          </nav>
         </div>
         <div class="footer__right">
           <a class="footer__email" href="mailto:hello@s3vlabs.com" aria-label="Email S3V Labs">hello@s3vlabs.com</a>
